@@ -1,18 +1,66 @@
 [
-  "2025-05-may.md",
-  "2025-06-june.md",
-  "2025-07-july.md",
-  "2025-08-august.md",
-  "2025-09-september.md",
-  "2025-10-october.md",
-  "2025-11-november.md",
-  "2025-12-december.md",
-  "2026-01-january.md",
-  "2026-02-february.md",
-  "2026-03-march.md",
-  "2026-04-april.md",
-  "2026-05-may.md",
-  "2026-06-june.md",
-  "2026-07-july.md",
-  "2026-08-august.md"
+  {
+    "filename": "2025-05-may.md",
+    "sent_at": "2025-05-29T21:43:45-07:00"
+  },
+  {
+    "filename": "2025-06-june.md",
+    "sent_at": "2025-06-30T19:29:02-07:00"
+  },
+  {
+    "filename": "2025-07-july.md",
+    "sent_at": "2025-08-01T08:35:27-07:00"
+  },
+  {
+    "filename": "2025-08-august.md",
+    "sent_at": "2025-09-01T20:33:42+01:00"
+  },
+  {
+    "filename": "2025-09-september.md",
+    "sent_at": "2025-09-30T22:23:12-07:00"
+  },
+  {
+    "filename": "2025-10-october.md",
+    "sent_at": "2025-11-01T15:05:28-07:00"
+  },
+  {
+    "filename": "2025-11-november.md",
+    "sent_at": "2025-12-01T12:31:43-08:00"
+  },
+  {
+    "filename": "2025-12-december.md",
+    "sent_at": "2026-01-01T20:29:57-08:00"
+  },
+  {
+    "filename": "2026-01-january.md",
+    "sent_at": "2026-02-02T22:31:15-08:00"
+  },
+  {
+    "filename": "2026-02-february.md",
+    "sent_at": "2026-03-02T09:45:17-05:00"
+  },
+  {
+    "filename": "2026-03-march.md",
+    "sent_at": "2026-04-01T22:11:18-07:00"
+  },
+  {
+    "filename": "2026-04-april.md",
+    "sent_at": "2026-05-04T15:32:59-07:00"
+  },
+  {
+    "filename": "2026-05-may.md",
+    "sent_at": "2026-05-31T21:44:13-07:00"
+  },
+  {
+    "filename": "2026-06-june.md",
+    "sent_at": "2026-07-03T07:46:50-07:00"
+  },
+  {
+    "filename": "2026-07-july.md",
+    "sent_at": "2026-08-01T21:07:17-07:00"
+  },
+  {
+    "filename": "2026-08-august.md",
+    "sent_at": "2026-09-03T22:50:18-07:00"
+  }
 ]
