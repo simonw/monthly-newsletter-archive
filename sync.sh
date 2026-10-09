@@ -36,18 +36,31 @@ iso_from_epoch() {
   fi
 }
 
+# Generate only from committed archive files, preserving their first-add dates.
+build_index() {
+  git -C "$script_dir" ls-files -- '*.md' |
+    awk -F/ 'tolower($NF) != "readme.md"' |
+    sort |
+    while IFS= read -r filename; do
+      sent_at="$(git -C "$script_dir" log --follow --diff-filter=A --format=%cI -- "$filename" | tail -n 1)"
+      if [ -z "$sent_at" ]; then
+        echo "Error: no original commit date for $filename" >&2
+        return 1
+      fi
+      jq -nc --arg filename "$filename" --arg sent_at "$sent_at" \
+        '{filename: $filename, sent_at: $sent_at}'
+    done |
+    jq -s '.'
+}
+
 update_index() {
   local tmp_index
   tmp_index="$(mktemp)"
 
-  (
-    cd "$script_dir"
-    find . -path ./.git -prune -o -type f -name '*.md' -print |
-      sed 's#^\./##' |
-      awk -F/ 'tolower($NF) != "readme.md"' |
-      sort |
-      jq -R -s 'split("\n")[:-1]'
-  ) >"$tmp_index"
+  if ! build_index >"$tmp_index"; then
+    rm -f "$tmp_index"
+    return 2
+  fi
 
   if [ ! -f "$script_dir/index.json" ] || ! cmp -s "$tmp_index" "$script_dir/index.json"; then
     mv "$tmp_index" "$script_dir/index.json"
@@ -110,8 +123,10 @@ else
   echo "Synced and committed $copied markdown file(s)."
 fi
 
-if update_index; then
-  echo "Updated and committed index.json."
-else
-  echo "index.json is already up to date."
-fi
+index_status=0
+update_index || index_status=$?
+case "$index_status" in
+  0) echo "Updated and committed index.json." ;;
+  1) echo "index.json is already up to date." ;;
+  *) echo "Failed to generate index.json." >&2; exit "$index_status" ;;
+esac
